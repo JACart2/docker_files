@@ -37,37 +37,48 @@ Docker setup for running the JACart software stack using **ROS 2 Jazzy** on **Ub
 ## Usage
 
 ### Production / Cart Run
-To start the cart stack and frontend UI with anomaly logging and rosbridge, but
-without the LLM-backed anomaly detection service:
+To start the cart stack and frontend UI with anomaly logging and rosbridge, but without the LLM-backed anomaly detection service:
+
+All launch scripts default to *james* and ROS_DOMAIN_ID *0* if no flag is specified.
+
 ```bash
-./run.sh
+./run.sh [cart_name] [ros_domain_id]
 ```
-
 To opt into the full anomaly detection/LLM service as well:
-
 ```bash
 ENABLE_ANOMALY_DETECTION=true ./run.sh
 ```
-
 ### Development
+
 To start the containers in a detached state and attach an interactive terminal to the backend:
+
+All launch scripts default to *james* and ROS_DOMAIN_ID *0* if no flag is specified.
 
 **Option 1: Backend Development**
 ```bash
-./dev-run-backend.sh
+./dev-run-backend.sh [cart_name] [ros_domain_id]
 ```
-*   **Backend**: Stalled (interactive terminal attached).
-*   **Frontend**: Runs normally (web UI accessible at localhost:5173).
-*   Mounts your local workspace (default: `$HOME/dev_ws`) to `/dev_ws`.
-*   Terminal starts in `/dev_ws` with all ROS environments sourced.
+* **Backend**: Stalled (interactive terminal attached).
+* **Frontend**: Runs normally (web UI accessible at `localhost:5173`).
+* Mounts your local workspace (default: `$HOME/dev_ws`) to `/dev_ws`.
+* Terminal starts in `/dev_ws` with all ROS environments sourced.
 
-**Option 2: Full Debugging**
+**Option 2: Anomaly Detection & Bag Recorder UI Development**
 ```bash
-./dev-run.sh
+./dev-run-anomaly-detection.sh [cart_name] [ros_domain_id]
 ```
-*   **Backend**: Stalled (interactive terminal attached).
-*   **Frontend**: Stalled (does not start npm/webserver automatically).
-*   Use this if you need to debug the frontend startup process manually.
+* See [`dev-run-anomaly-detection.sh`](https://github.com/JACart2/docker_files/blob/main/dev-run-anomaly-detection.sh) for execution modes (`ANOMALY_MODE`), environment overrides (`RECORDER_PORT`, `BAG_RECORD_TOPICS`, `ANOMALY_AUTOSTART`), and dashboard registration flags.
+
+
+
+#### Cart Name & ROS Domain ID Overrides
+
+All launch scripts above configure cart dashboard registration via `dashboard-api.sh` and accept `CART_NAME` and `ROS_DOMAIN_ID` either as positional arguments or environment variables:
+
+* **Positional arguments:** `./run.sh mycart 7` (1st arg sets `CART_NAME`, 2nd arg sets `ROS_DOMAIN_ID`).
+
+
+* **Environment variables:** `CART_NAME=mycart ROS_DOMAIN_ID=7 ./run.sh`.
 
 ## Utility Scripts
 *   `setup_cart_host_ubuntu24.sh`: One-stop setup for a fresh Ubuntu 24.04 machine.
