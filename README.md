@@ -54,7 +54,7 @@ To start the containers in a detached state and attach an interactive terminal t
 
 All launch scripts default to *james* and ROS_DOMAIN_ID *0* if no flag is specified.
 
-**Option 1: Backend Development**
+**Backend Development**
 ```bash
 ./dev-run-backend.sh [cart_name] [ros_domain_id]
 ```
@@ -63,13 +63,12 @@ All launch scripts default to *james* and ROS_DOMAIN_ID *0* if no flag is specif
 * Mounts your local workspace (default: `$HOME/dev_ws`) to `/dev_ws`.
 * Terminal starts in `/dev_ws` with all ROS environments sourced.
 
-**Option 2: Anomaly Detection & Bag Recorder UI Development**
+**Optional: Anomaly Detection & Bag Recorder UI Development**
+This needs ./dev-run-backend.sh to be started first. 'cart_name' and 'ros_domain_id' must match.
 ```bash
 ./dev-run-anomaly-detection.sh [cart_name] [ros_domain_id]
 ```
 * See [`dev-run-anomaly-detection.sh`](https://github.com/JACart2/docker_files/blob/main/dev-run-anomaly-detection.sh) for execution modes (`ANOMALY_MODE`), environment overrides (`RECORDER_PORT`, `BAG_RECORD_TOPICS`, `ANOMALY_AUTOSTART`), and dashboard registration flags.
-
-
 
 #### Cart Name & ROS Domain ID Overrides
 
