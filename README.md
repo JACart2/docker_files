@@ -52,7 +52,7 @@ ENABLE_ANOMALY_DETECTION=true ./run.sh
 
 To start the containers in a detached state and attach an interactive terminal to the backend:
 
-All launch scripts default to *james* and ROS_DOMAIN_ID *0* if no flag is specified.
+All launch scripts default to cart_name `james` and ros_domain_id `0` if no flag is specified.
 
 **Backend Development**
 ```bash
@@ -64,7 +64,7 @@ All launch scripts default to *james* and ROS_DOMAIN_ID *0* if no flag is specif
 * Terminal starts in `/dev_ws` with all ROS environments sourced.
 
 **Optional: Anomaly Detection & Bag Recorder UI Development**
-This needs ./dev-run-backend.sh to be started first. 'cart_name' and 'ros_domain_id' must match.
+This needs `./dev-run-backend.sh` to be started first. `cart_name` and `ros_domain_id` must match.
 ```bash
 ./dev-run-anomaly-detection.sh [cart_name] [ros_domain_id]
 ```
