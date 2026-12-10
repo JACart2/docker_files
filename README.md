@@ -39,7 +39,7 @@ Docker setup for running the JACart software stack using **ROS 2 Jazzy** on **Ub
 ### Production / Cart Run
 To start the cart stack and frontend UI with anomaly logging and rosbridge, but without the LLM-backed anomaly detection service:
 
-All launch scripts default to *james* and ROS_DOMAIN_ID *0* if no flag is specified.
+All launch scripts default to cart_name james and ros_domain_id 0 if no flag is specified.
 
 ```bash
 ./run.sh [cart_name] [ros_domain_id]
